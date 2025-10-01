@@ -17,35 +17,53 @@ AI-powered document Q&A system using Retrieval-Augmented Generation (RAG). Uploa
 ```
 LOCAL-RAG-JJ/
 ├── app/
-│   ├── main.py              # FastAPI application & WebSocket endpoints
-│   ├── local_llm_main.py    # Demo version without OpenAI
+│   ├── main.py              # Single app with all LLM options
 │   └── utils.py             # RAG utility functions & LangChain chains
 ├── db/                      # ChromaDB vector database storage
 ├── documents/               # Uploaded PDF files storage
 ├── static/                  # CSS and assets
 ├── templates/               # HTML templates
 ├── Dockerfile               # Container configuration
-├── requirements.txt         # Full dependencies
-└── requirements_local.txt   # Demo dependencies
+└── requirements.txt         # All LLM dependencies
 ```
 
 ## 🚀 Quick Start
 
-### With OpenAI API
 ```bash
 git clone https://github.com/juanjovip2490/LOCAL-RAG-JJ.git
 cd LOCAL-RAG-JJ
 pip install -r requirements.txt
-# Create app/.env with OPENAI_API_KEY=your_key
 cd app
 python -m uvicorn main:app --reload
 ```
 
-### Demo Version (No API Key Required)
+## 🔧 LLM Configuration
+
+Edit `app/main.py` line 18 to change LLM provider:
+
+```python
+# Change this line to use different AI models:
+LLM_PROVIDER = "ollama"  # Options: "openai", "gemini", "claude", "ollama", "demo"
+```
+
+### API Keys Setup (if needed):
+
+Create `app/.env` file:
+
 ```bash
-pip install -r requirements_local.txt
-cd app
-python -m uvicorn local_llm_main:app --reload --port 8001
+# For OpenAI
+OPENAI_API_KEY=your_openai_key
+
+# For Google Gemini  
+GOOGLE_API_KEY=your_google_key
+
+# For Anthropic Claude
+ANTHROPIC_API_KEY=your_anthropic_key
+OPENAI_API_KEY=your_openai_key  # Claude uses OpenAI embeddings
+
+# For Ollama (Free) - No API key needed!
+# Just install: https://ollama.ai/download
+# Then run: ollama pull llama3.2
 ```
 
 ## 🔧 Features
@@ -54,8 +72,9 @@ python -m uvicorn local_llm_main:app --reload --port 8001
 - ✅ Real-time WebSocket chat interface
 - ✅ History-aware RAG implementation
 - ✅ Vector database storage with ChromaDB
+- ✅ Multiple LLM options: OpenAI GPT, Google Gemini, Anthropic Claude, Ollama (free), Demo
 - ✅ Docker containerization
-- ✅ Demo mode without API requirements
+- ✅ No API key required with Ollama option
 
 ## 🐳 Docker Deployment
 

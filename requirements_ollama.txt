@@ -1,0 +1,11 @@
+langchain
+langchain_community
+langchain-ollama
+langchain-chroma
+langchainhub
+chromadb
+pypdf
+fastapi
+jinja2
+python-multipart
+uvicorn

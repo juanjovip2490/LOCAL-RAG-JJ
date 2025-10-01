@@ -1,11 +1,15 @@
 langchain
 langchain_community
 langchain_openai
+langchain-google-genai
+langchain-anthropic
+langchain-ollama
 langchain-chroma
 langchainhub
 chromadb
 pypdf
-openai
 fastapi
 jinja2
 python-multipart
+uvicorn
+python-dotenv
