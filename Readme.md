@@ -7,7 +7,7 @@ AI-powered document Q&A system using Retrieval-Augmented Generation (RAG). Uploa
 ## 🏗️ Architecture
 
 - **Backend**: FastAPI + Python 3.10
-- **AI**: OpenAI GPT-4o-mini + LangChain
+- **AI**: Multiple LLM options (OpenAI, Google Gemini, Anthropic Claude, Ollama)
 - **Vector DB**: ChromaDB
 - **Frontend**: HTML/CSS/JS + WebSocket
 - **Deployment**: Docker
